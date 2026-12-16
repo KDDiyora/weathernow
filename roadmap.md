@@ -1,0 +1,4 @@
+# WeatherNow
+- [ ] Create the premium dashboard and mobile layout.
+- [ ] Connect live weather, search, caching, location, and saved preferences.
+- [ ] Verify unit rules, cache reuse, and end-to-end interactions.
