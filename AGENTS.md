@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Weather application
+- Keep Open-Meteo models, query options, and conversions in src/lib/weather.ts; never fabricate weather.
+- Cache weather by coordinates and normalized city search independently so changing temperature units never refetches weather.
+- Keep browser preference reads and geolocation behind effects or user actions to preserve SSR hydration.
+- Define the teal–emerald–navy theme and illustration colors as semantic CSS tokens in src/styles.css.

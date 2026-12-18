@@ -7,7 +7,7 @@ export interface Weather {
   hourly: { time: string[]; temperature_2m: number[]; weather_code: number[]; precipitation_probability: number[]; visibility: number[]; uv_index: number[] };
   daily: { time: string[]; weather_code: number[]; temperature_2m_max: number[]; temperature_2m_min: number[]; sunrise: string[]; sunset: string[]; uv_index_max: number[]; precipitation_probability_max: number[] };
 }
-export const defaultCity: City = { id: 2643743, name: 'London', country: 'United Kingdom', latitude: 51.5085, longitude: -0.1257, timezone: 'Europe/London' };
+export const defaultCity: City = { id: 1512569, name: 'Tashkent', country: 'Uzbekistan', latitude: 41.26465, longitude: 69.21627, timezone: 'Asia/Tashkent' };
 export const WEATHER_STALE = 10 * 60 * 1000;
 export const SEARCH_STALE = 30 * 60 * 1000;
 async function request<T>(url: string, signal?: AbortSignal): Promise<T> {
