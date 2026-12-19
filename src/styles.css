@@ -98,3 +98,14 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
   .panel-heading { padding: 19px 17px 16px; }.hourly-scroll { padding-inline: 16px; gap: 6px; }.hourly-footer { margin-inline: 17px; }.daily-list { padding-inline: 17px; }.daily-row { grid-template-columns: 45px 24px minmax(0,1fr) 36px 26px 24px; gap: 6px; padding-block: 12px; }.daily-condition { font-size: 8px; }.details-heading>span { display: none; }.detail-card { padding: 17px 15px; min-height: 165px; }.details-grid { gap: 11px; }.detail-card h3 { font-size: 9px; }.detail-value { font-size: 27px; }.detail-value>span { font-size: 10px; }.detail-card>p { font-size: 8px; }.detail-description p { font-size: 8px; }.detail-description small { font-size: 7px; }.sun-times strong { font-size: 9px; }.sun-times { gap: 4px; }.sun-times>div { grid-template-columns: 12px auto; gap: 2px 3px; }.sun-times svg { width: 12px; }.bottom-note { font-size: 8px; padding: 12px; }.bottom-note>small { display: none; }.bottom-note>svg:last-child { margin-left: auto; }.footer { font-size: 7px; padding-block: 20px; }.saved-grid { grid-template-columns: 1fr; }.empty-state h2 { font-size: 19px; }.empty-state p { line-height: 1.7; }.sun-arc { width: 95%; }.uv-badge { left: 73px; }.notice { font-size: 11px; }.search-results { width: calc(100% + 52px); }
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+.language-selector { display: flex; align-items: center; gap: 6px; border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; background: var(--card); color: var(--primary); }
+.language-selector select { max-width: 100px; min-width: 0; border: 0; background: var(--card); color: var(--foreground); font: inherit; font-size: 11px; cursor: pointer; padding-right: 3px; }
+html[lang="ru"] .nav-item { font-size: 11px; gap: 8px; }
+html[lang="ru"] .daily-condition, html[lang="uz"] .daily-condition { white-space: normal; font-size: 8px; }
+@media (max-width:640px) {
+  .breadcrumb { display: none; }.topbar { justify-content: flex-end; }.top-controls { gap: 10px; }.language-selector { padding: 6px 8px; }.language-selector select { font-size: 11px; }
+  .nav-item { font-size: 9px; padding-inline: 6px; gap: 5px; }html[lang="ru"] .nav-item { font-size: 9px; gap: 5px; }
+  .hourly-footer { gap: 12px; }.hourly-footer>span { max-width: 65%; }.panel-heading h2 { font-size: 12px; }.tiny-badge { white-space: nowrap; }
+  .current-bottom { width: calc(100vw - 76px); gap: 12px; }.current-bottom>span { font-size: 8px; }.high-low { gap: 8px; }.high-low>span { font-size: 8px; }
+}

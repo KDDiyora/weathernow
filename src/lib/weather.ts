@@ -19,9 +19,9 @@ export function weatherOptions(city: City) {
   const params = new URLSearchParams({ latitude: String(city.latitude), longitude: String(city.longitude), timezone: 'auto', forecast_days: '7', current: 'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m', hourly: 'temperature_2m,weather_code,precipitation_probability,visibility,uv_index', daily: 'weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max' });
   return queryOptions({ queryKey: ['weather', city.latitude, city.longitude], queryFn: ({ signal }) => request<Weather>(`https://api.open-meteo.com/v1/forecast?${params}`, signal), staleTime: WEATHER_STALE, gcTime: 60 * 60 * 1000, refetchInterval: WEATHER_STALE, retry: 1 });
 }
-export function searchOptions(text: string) {
+export function searchOptions(text: string, language: 'en' | 'uz' | 'ru' = 'en') {
   const normalized = text.trim().toLowerCase();
-  return queryOptions({ queryKey: ['cities', normalized], queryFn: async ({ signal }) => (await request<{ results?: City[] }>(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(normalized)}&count=8&language=en&format=json`, signal)).results ?? [], staleTime: SEARCH_STALE, gcTime: SEARCH_STALE, enabled: normalized.length >= 2, retry: 1 });
+  return queryOptions({ queryKey: ['cities', normalized, language], queryFn: async ({ signal }) => (await request<{ results?: City[] }>(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(normalized)}&count=8&language=${language}&format=json`, signal)).results ?? [], staleTime: SEARCH_STALE, gcTime: SEARCH_STALE, enabled: normalized.length >= 2, retry: 1 });
 }
 export function temperature(value: number, unit: 'C' | 'F') { return Math.round(unit === 'F' ? value * 9 / 5 + 32 : value); }
 export function condition(code: number) {
